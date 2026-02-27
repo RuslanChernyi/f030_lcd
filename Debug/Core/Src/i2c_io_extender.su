@@ -1,0 +1,4 @@
+../Core/Src/i2c_io_extender.c:15:10:ext_write_to_register	32	static,ignoring_inline_asm
+../Core/Src/i2c_io_extender.c:33:10:ext_read_from_register	32	static,ignoring_inline_asm
+../Core/Src/i2c_io_extender.c:57:10:ext_write_to_register_seq	32	static,ignoring_inline_asm
+../Core/Src/i2c_io_extender.c:85:10:initialize_extender	16	static
