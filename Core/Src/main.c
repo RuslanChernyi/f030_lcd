@@ -99,9 +99,8 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
-  initialize_extender();
-
-
+  initialize_lcd_screen();
+  //lcd_check_busy();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -177,7 +176,7 @@ static void MX_I2C1_Init(void)
 
   /* USER CODE END I2C1_Init 1 */
   hi2c1.Instance = I2C1;
-  hi2c1.Init.Timing = 0x00503D58;
+  hi2c1.Init.Timing = 0x00200105;
   hi2c1.Init.OwnAddress1 = 0;
   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
@@ -203,6 +202,10 @@ static void MX_I2C1_Init(void)
   {
     Error_Handler();
   }
+
+  /** I2C Fast mode Plus enable
+  */
+  __HAL_SYSCFG_FASTMODEPLUS_ENABLE(I2C_FASTMODEPLUS_I2C1);
   /* USER CODE BEGIN I2C1_Init 2 */
 
   hi2c1.Instance->CR1 |= I2C_CR1_TXIE;
@@ -228,9 +231,9 @@ static void MX_TIM6_Init(void)
 
   /* USER CODE END TIM6_Init 1 */
   htim6.Instance = TIM6;
-  htim6.Init.Prescaler = 121;
+  htim6.Init.Prescaler = 16;
   htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim6.Init.Period = 65535;
+  htim6.Init.Period = 10000;
   htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim6) != HAL_OK)
   {
@@ -239,7 +242,7 @@ static void MX_TIM6_Init(void)
   /* USER CODE BEGIN TIM6_Init 2 */
   TIM6->DIER |= TIM_DIER_UIE;
   __HAL_TIM_ENABLE(&htim6);
-  HAL_NVIC_DisableIRQ(TIM6_IRQn);
+  //HAL_NVIC_DisableIRQ(TIM6_IRQn);
   /* USER CODE END TIM6_Init 2 */
 
 }

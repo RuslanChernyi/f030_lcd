@@ -53,7 +53,7 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
-
+extern uint32_t gDelay_count;
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
@@ -61,20 +61,8 @@ void Error_Handler(void);
 /* USER CODE BEGIN Private defines */
 #define MCP23017_WITH_LCD
 #ifdef MCP23017_WITH_LCD
-	#include <i2c_io_extender.h>
-	#define MCP23017_SLAVE_ADDRESS 0x40
-	//#define MCP23017_BANK_1
-
-	#ifndef MCP23017_BANK_1
-
-		#define EIODIRA 	0x00
-		#define EIODIRB 	0x01
-		#define EGPIOA 	0x12
-		#define EGPIOB 	0x13
-		#define EOLATA 	0x14
-		#define EOLATB 	0x15
-
-	#endif
+	#include "i2c_io_extender.h"
+	#include "lcd.h"
 #endif
 /* USER CODE END Private defines */
 

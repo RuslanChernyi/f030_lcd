@@ -1,0 +1,8 @@
+../Core/Src/lcd.c:25:6:initialize_lcd_screen	8	static
+../Core/Src/lcd.c:44:9:lcd_read_busy_flag	16	static
+../Core/Src/lcd.c:54:6:lcd_write_inst	16	static
+../Core/Src/lcd.c:64:6:lcd_write_byte	16	static
+../Core/Src/lcd.c:75:6:lcd_write_string	24	static
+../Core/Src/lcd.c:86:10:lcd_wait_while_busy	8	static,ignoring_inline_asm
+../Core/Src/lcd.c:95:6:lcd_micro_delay	24	static,ignoring_inline_asm
+../Core/Src/lcd.c:106:6:lcd_mili_delay	16	static,ignoring_inline_asm

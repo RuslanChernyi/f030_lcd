@@ -60,8 +60,7 @@ extern DMA_HandleTypeDef hdma_i2c1_tx;
 extern I2C_HandleTypeDef hi2c1;
 extern TIM_HandleTypeDef htim6;
 /* USER CODE BEGIN EV */
-uint8_t temp_buffer[0x20] = {0};
-//extern I2C_HandleTypeDef hi2c1;
+uint32_t gDelay_count = 0;
 /* USER CODE END EV */
 
 /******************************************************************************/
@@ -169,20 +168,13 @@ void TIM6_IRQHandler(void)
   /* USER CODE END TIM6_IRQn 0 */
   HAL_TIM_IRQHandler(&htim6);
   /* USER CODE BEGIN TIM6_IRQn 1 */
-  volatile static uint8_t val = 0xff;
-  //val ^= val;
-  if (val == 0)
+  gDelay_count++;
+  if (gDelay_count > 100)
   {
-	  val = 0xff;
+	  gDelay_count = 0;
   }
-  else
-  {
-	  val = 0;
-  }
-  ext_write_to_register(MCP23017_SLAVE_ADDRESS, EOLATA, val);
-  ext_write_to_register(MCP23017_SLAVE_ADDRESS, EOLATB, val);
-  ext_read_from_register(MCP23017_SLAVE_ADDRESS, EIODIRA, temp_buffer, 0x15);
-  GPIOC->ODR ^= GPIO_ODR_13;
+  //lcd_test();
+
   /* USER CODE END TIM6_IRQn 1 */
 }
 

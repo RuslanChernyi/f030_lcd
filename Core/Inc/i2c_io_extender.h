@@ -8,9 +8,30 @@
 #ifndef INC_I2C_IO_EXTENDER_H_
 #define INC_I2C_IO_EXTENDER_H_
 
-uint32_t ext_write_to_register(uint8_t slave_address, uint8_t register_address, uint8_t value);
-uint32_t ext_write_to_register_seq(uint8_t slave_address, uint8_t register_address, uint8_t * buffer, uint8_t byte_amount);
-uint32_t ext_read_from_register(uint8_t slave_address, uint8_t register_address, uint8_t * buffer, uint8_t byte_amount);
+#ifdef MCP23017_WITH_LCD
+	#define MCP23017_SLAVE_ADDRESS 0x40
+	//#define MCP23017_BANK_1
+
+	#ifndef MCP23017_BANK_1
+
+		#define EIODIRA 	0x00
+		#define EIODIRB 	0x01
+		#define EGPIOA 		0x12
+		#define EGPIOB 		0x13
+		#define EOLATA 		0x14
+		#define EOLATB 		0x15
+
+	#endif
+#endif
+
+
+
+uint32_t ext_write_A(uint8_t byte);
+uint32_t ext_write_B(uint8_t byte);
+
+uint32_t ext_read_A(uint8_t pin, uint8_t * byte);
+uint32_t ext_read_B(uint8_t pin, uint8_t * byte);
+
 uint32_t initialize_extender(void);
 
 #endif /* INC_I2C_IO_EXTENDER_H_ */

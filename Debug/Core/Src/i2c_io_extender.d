@@ -26,6 +26,7 @@ Core/Src/i2c_io_extender.o: ../Core/Src/i2c_io_extender.c \
  ../Drivers/STM32F0xx_HAL_Driver/Inc/stm32f0xx_hal_pwr_ex.h \
  ../Drivers/STM32F0xx_HAL_Driver/Inc/stm32f0xx_hal_tim.h \
  ../Drivers/STM32F0xx_HAL_Driver/Inc/stm32f0xx_hal_tim_ex.h \
+ ../Core/Inc/i2c_io_extender.h ../Core/Inc/lcd.h \
  ../Core/Inc/i2c_io_extender.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F0xx_HAL_Driver/Inc/stm32f0xx_hal.h:
@@ -55,4 +56,6 @@ Core/Src/i2c_io_extender.o: ../Core/Src/i2c_io_extender.c \
 ../Drivers/STM32F0xx_HAL_Driver/Inc/stm32f0xx_hal_pwr_ex.h:
 ../Drivers/STM32F0xx_HAL_Driver/Inc/stm32f0xx_hal_tim.h:
 ../Drivers/STM32F0xx_HAL_Driver/Inc/stm32f0xx_hal_tim_ex.h:
+../Core/Inc/i2c_io_extender.h:
+../Core/Inc/lcd.h:
 ../Core/Inc/i2c_io_extender.h:
