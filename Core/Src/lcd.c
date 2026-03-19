@@ -11,11 +11,7 @@
 #define BUSY_FLAG (1 << 7)
 
 uint8_t gBusyFlag = 0;
-void lcd_write_string(char * string);
-//uint32_t read_from_screen(uint8_t * buff);
 
-void lcd_write_inst(uint8_t inst);
-void lcd_write_byte(uint8_t byte);
 
 uint8_t lcd_read_busy_flag(void);
 
@@ -30,15 +26,10 @@ void initialize_lcd_screen(void)
 	lcd_write_inst(DISPLAY_ON_CURSOR_OFF);
 	lcd_write_inst(INCREMENT_CURSOR);
 	lcd_write_inst(CLEAR_SCREEN);
-	//lcd_write_inst(SHIFT_DISPLAY_RIGHT);
 	lcd_write_inst(FORCE_CURSOR_TO_BEGINNING_1LINE);
 	lcd_write_inst(DISPLAY_ON_CURSOR_BLINKING);
 	lcd_write_string("Hello World. My name is Ruslan! Nice to meet you");
 	lcd_write_inst(RETURN_HOME);
-//	for (int i = (sizeof("Nice to meet you")/sizeof(char) - 2); i >= 0; i--)
-//	{
-//		lcd_write_inst(SHIFT_FULL_DISPLAY_LEFT);
-//	}
 }
 
 uint8_t lcd_read_busy_flag(void)
@@ -76,8 +67,9 @@ void lcd_write_string(char * string)
 {
 	for (int i = 0; string[i] != '\0'; i++)
 	{
-		if(i == 16)
+		if(i == 15)
 		{
+			lcd_write_byte('-');
 			lcd_write_inst(FORCE_CURSOR_TO_BEGINNING_2LINE);
 		}
 		lcd_write_byte(string[i]);

@@ -4,14 +4,10 @@
  *  Created on: 27 лют. 2026 р.
  *      Author: UGK
  */
+#include "io_i2c.h"
 #include "main.h"
-#include "i2c_io_extender.h"
 
-extern I2C_HandleTypeDef hi2c1;
 
-#ifndef I2C_HANDLE
-	#define I2C_HANDLE &hi2c1
-#endif
 
 static uint32_t ext_write_to_register(uint8_t slave_address, uint8_t register_address, uint8_t value);
 static uint32_t ext_write_to_register_seq(uint8_t slave_address, uint8_t register_address, uint8_t * buffer, uint8_t byte_amount);

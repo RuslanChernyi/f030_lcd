@@ -10,7 +10,9 @@
 
 void initialize_lcd_screen(void);
 uint32_t lcd_wait_while_busy(void);
-
+void lcd_write_string(char * string);
+void lcd_write_inst(uint8_t inst);
+void lcd_write_byte(uint8_t byte);
 
 enum lcd_function_codes
 {

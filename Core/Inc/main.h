@@ -49,6 +49,8 @@ extern "C" {
 
 /* USER CODE END EM */
 
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
+
 /* Exported functions prototypes ---------------------------------------------*/
 void Error_Handler(void);
 
@@ -61,9 +63,42 @@ extern uint32_t gDelay_count;
 /* USER CODE BEGIN Private defines */
 #define MCP23017_WITH_LCD
 #ifdef MCP23017_WITH_LCD
-	#include "i2c_io_extender.h"
+	#include <io_i2c.h>
 	#include "lcd.h"
 #endif
+
+#define OLED_1306
+#ifdef OLED_1306
+#include "ssd1306.h"
+#include "ssd1306_fonts.h"
+#endif
+
+#define PRINTF
+#ifdef PRINTF
+#include "printf.h"
+#endif
+
+#include "logger.h"
+#include "graph.h"
+/* enErrorCodes_t */
+typedef enum
+{
+	error = -128,
+	BUFFER_OVERFLOW,
+	BUFFER_EMPTY,
+	LENGTH_BIGGER_THAN_BUFFER,
+	NO_GRAPH_WITH_SUCH_VALUE,
+	EMPTY_STRUCT,
+	NO_GRAPHS_AVAILABLE,
+	ALL_VALUES_ARE_THE_SAME,
+	DMA_BUSY,
+	OK = 1,
+}enErrorCodes_t;
+typedef enum{
+	BYTE,
+	HALF_WORD,
+	WORD
+}enDMADataSize_t;
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

@@ -5,8 +5,10 @@
  *      Author: UGK
  */
 
-#ifndef INC_I2C_IO_EXTENDER_H_
-#define INC_I2C_IO_EXTENDER_H_
+#ifndef INC_IO_I2C_H_
+#define INC_IO_I2C_H_
+
+#include "main.h"
 
 #ifdef MCP23017_WITH_LCD
 	#define MCP23017_SLAVE_ADDRESS 0x40
@@ -23,8 +25,10 @@
 
 	#endif
 #endif
-
-
+extern I2C_HandleTypeDef hi2c1;
+#ifndef I2C_HANDLE
+	#define I2C_HANDLE &hi2c1
+#endif
 
 uint32_t ext_write_A(uint8_t byte);
 uint32_t ext_write_B(uint8_t byte);
@@ -34,4 +38,4 @@ uint32_t ext_read_B(uint8_t pin, uint8_t * byte);
 
 uint32_t initialize_extender(void);
 
-#endif /* INC_I2C_IO_EXTENDER_H_ */
+#endif /* INC_IO_I2C_H_ */
