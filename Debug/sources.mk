@@ -23,6 +23,9 @@ C_DEPS :=
 # Every subdirectory with source files must be described here
 SUBDIRS := \
 Core/Src \
+Core/Src/fsm \
+Core/Src/i2c \
 Core/Startup \
+Drivers/OLED1306 \
 Drivers/STM32F0xx_HAL_Driver/Src \
 

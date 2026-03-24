@@ -75,7 +75,7 @@ static void start(s_i2c_manager_t * manager)
 {
 	if(manager->current_transaction != NULL)
 	{
-		if(manager->current_transaction->direction == READ)
+		if(manager->current_transaction->direction == RECEIVE)
 			manager->state = I2C_STATE_RX_DMA;
 		else
 			manager->state = I2C_STATE_TX_DMA;
@@ -88,7 +88,7 @@ static void start(s_i2c_manager_t * manager)
 static int32_t transmit(s_i2c_manager_t * manager)
 {
 
-	uint32_t error = i2c_dma_tx(&manager->i2c_driver,
+	uint32_t error = i2c_driver_transmit(&manager->i2c_driver,
 			manager->current_transaction->address,
 			manager->current_transaction->tx_buffer,
 			manager->current_transaction->tx_len);
@@ -101,7 +101,7 @@ static int32_t transmit(s_i2c_manager_t * manager)
 }
 static int32_t receive(s_i2c_manager_t * manager)
 {
-	uint32_t error = i2c_dma_rx(&manager->i2c_driver,
+	uint32_t error = i2c_driver_receive(&manager->i2c_driver,
 			manager->current_transaction->address,
 			manager->current_transaction->rx_buffer,
 			manager->current_transaction->rx_len);
@@ -159,7 +159,7 @@ int32_t i2c_tx_async(s_i2c_manager_t * manager, uint16_t address, uint8_t * buff
 	}
 	s_i2c_transaction_t request;
 	request.address = address;
-	request.direction = WRITE;
+	request.direction = TRANSMIT;
 	request.tx_buffer = buffer;
 	request.tx_len = len;
 	request.status = TRANSACTION_REQUEST;
@@ -174,7 +174,7 @@ int32_t i2c_tx_blocking(s_i2c_manager_t * manager, uint16_t address, uint8_t * b
 	}
 	s_i2c_transaction_t request;
 	request.address = address;
-	request.direction = WRITE;
+	request.direction = TRANSMIT;
 	request.tx_buffer = buffer;
 	request.tx_len = len;
 	request.status = TRANSACTION_REQUEST;
@@ -189,7 +189,7 @@ int32_t i2c_rx_async(s_i2c_manager_t * manager, uint16_t address, uint8_t * buff
 	}
 	s_i2c_transaction_t request;
 	request.address = address;
-	request.direction = READ;
+	request.direction = RECEIVE;
 	request.tx_buffer = buffer;
 	request.tx_len = len;
 	request.status = TRANSACTION_REQUEST;
@@ -204,7 +204,7 @@ int32_t i2c_rx_blocking(s_i2c_manager_t * manager, uint16_t address, uint8_t * b
 	}
 	s_i2c_transaction_t request;
 	request.address = address;
-	request.direction = READ;
+	request.direction = RECEIVE;
 	request.tx_buffer = buffer;
 	request.tx_len = len;
 	request.status = TRANSACTION_REQUEST;
@@ -214,7 +214,7 @@ int32_t i2c_rx_blocking(s_i2c_manager_t * manager, uint16_t address, uint8_t * b
 
 void i2c_manager_interrupt_callback(void)
 {
-	i2c_driver_callback(&(i2c_mgr.i2c_driver));
+	i2c_driver_it_handler(&(i2c_mgr.i2c_driver));
 	if(i2c_mgr.i2c_driver.driver_state != 0)
 	{
 		i2c_mgr.state = I2C_STATE_ERROR;

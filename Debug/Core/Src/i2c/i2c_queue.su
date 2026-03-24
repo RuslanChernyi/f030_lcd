@@ -1,0 +1,7 @@
+../Core/Src/i2c/i2c_queue.c:18:6:queue_init	16	static
+../Core/Src/i2c/i2c_queue.c:34:9:queue_push_blocking	24	static
+../Core/Src/i2c/i2c_queue.c:48:9:queue_push	24	static
+../Core/Src/i2c/i2c_queue.c:58:9:queue_pop	16	static
+../Core/Src/i2c/i2c_queue.c:66:23:queue_peek	16	static
+../Core/Src/i2c/i2c_queue.c:72:23:queue_is_full	16	static
+../Core/Src/i2c/i2c_queue.c:76:16:queue_is_empty	16	static

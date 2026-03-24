@@ -1,0 +1,14 @@
+../Core/Src/i2c/i2c_manager.c:25:6:i2c_manager	9
+../Core/Src/i2c/i2c_manager.c:55:13:init	1
+../Core/Src/i2c/i2c_manager.c:65:13:idle	2
+../Core/Src/i2c/i2c_manager.c:74:13:start	3
+../Core/Src/i2c/i2c_manager.c:88:16:transmit	2
+../Core/Src/i2c/i2c_manager.c:102:16:receive	2
+../Core/Src/i2c/i2c_manager.c:115:13:transaction_complete	2
+../Core/Src/i2c/i2c_manager.c:125:13:get_next_from_queue	3
+../Core/Src/i2c/i2c_manager.c:138:16:transaction_error	2
+../Core/Src/i2c/i2c_manager.c:154:9:i2c_tx_async	3
+../Core/Src/i2c/i2c_manager.c:169:9:i2c_tx_blocking	3
+../Core/Src/i2c/i2c_manager.c:184:9:i2c_rx_async	3
+../Core/Src/i2c/i2c_manager.c:199:9:i2c_rx_blocking	3
+../Core/Src/i2c/i2c_manager.c:215:6:i2c_manager_interrupt_callback	2

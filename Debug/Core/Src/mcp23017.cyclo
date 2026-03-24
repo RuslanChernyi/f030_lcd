@@ -1,0 +1,8 @@
+../Core/Src/mcp23017.c:19:10:initialize_extender	2
+../Core/Src/mcp23017.c:34:10:ext_write_A	1
+../Core/Src/mcp23017.c:39:10:ext_write_B	1
+../Core/Src/mcp23017.c:44:10:ext_read_A	1
+../Core/Src/mcp23017.c:51:10:ext_read_B	1
+../Core/Src/mcp23017.c:60:10:ext_write_to_register	3
+../Core/Src/mcp23017.c:74:10:ext_read_from_register	5
+../Core/Src/mcp23017.c:88:10:ext_write_to_register_seq	4

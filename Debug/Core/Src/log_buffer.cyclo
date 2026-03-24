@@ -1,0 +1,5 @@
+../Core/Src/log_buffer.c:18:10:create_RingBuffer	2
+../Core/Src/log_buffer.c:34:9:write_RingBuffer	3
+../Core/Src/log_buffer.c:54:9:read_RingBuffer	3
+../Core/Src/log_buffer.c:69:9:buffer_push	2
+../Core/Src/log_buffer.c:86:9:buffer_pop	2

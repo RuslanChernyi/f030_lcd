@@ -1,0 +1,11 @@
+../Core/Src/i2c/i2c_driver.c:34:9:i2c_hal_dmatx	72	static
+../Core/Src/i2c/i2c_driver.c:41:9:i2c_hal_dmarx	72	static
+../Core/Src/i2c/i2c_driver.c:59:16:i2c_dma_init	72	static
+../Core/Src/i2c/i2c_driver.c:82:9:i2c_dma_tx	24	static
+../Core/Src/i2c/i2c_driver.c:120:9:i2c_dma_rx	24	static
+../Core/Src/i2c/i2c_driver.c:160:13:i2c_start	24	static
+../Core/Src/i2c/i2c_driver.c:173:16:dma_tx_config	16	static
+../Core/Src/i2c/i2c_driver.c:200:16:dma_rx_config	16	static
+../Core/Src/i2c/i2c_driver.c:226:13:dma_start	16	static
+../Core/Src/i2c/i2c_driver.c:233:9:i2c_driver_callback	16	static
+../Core/Src/i2c/i2c_driver.c:267:6:dma_i2c_driver_callback	16	static

@@ -1,8 +1,0 @@
-../Core/Src/i2c_io_extender.c:23:10:initialize_extender	2
-../Core/Src/i2c_io_extender.c:38:10:ext_write_A	1
-../Core/Src/i2c_io_extender.c:43:10:ext_write_B	1
-../Core/Src/i2c_io_extender.c:48:10:ext_read_A	1
-../Core/Src/i2c_io_extender.c:55:10:ext_read_B	1
-../Core/Src/i2c_io_extender.c:64:10:ext_write_to_register	3
-../Core/Src/i2c_io_extender.c:78:10:ext_read_from_register	5
-../Core/Src/i2c_io_extender.c:92:10:ext_write_to_register_seq	4

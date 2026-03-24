@@ -25,8 +25,8 @@ typedef enum
 /* enDir_t */
 typedef enum
 {
-	WRITE,
-	READ
+	TRANSMIT,
+	RECEIVE
 }enDir_t;
 
 /* enI2CQueueError_t */
